@@ -1,0 +1,6 @@
+@payledger_HostAddress = http://localhost:5177
+
+GET {{payledger_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
