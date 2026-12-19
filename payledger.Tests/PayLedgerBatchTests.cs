@@ -20,8 +20,9 @@ public class PayLedgerBatchTests
     private static WebApplicationFactory<Program> CreateFactory()
     {
         var config = new ConfigurationBuilder()
-            .AddUserSecrets<PayLedgerBatchTests>()
-            .Build();
+    .AddUserSecrets<PayLedgerBatchTests>()
+    .AddEnvironmentVariables()
+    .Build();
         var connectionString = config.GetConnectionString("TestConnection");
         Assert.False(string.IsNullOrWhiteSpace(connectionString), "Configure TestConnection in test project user secrets.");
         Assert.Equal("payledger_test", new NpgsqlConnectionStringBuilder(connectionString).Database);

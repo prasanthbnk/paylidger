@@ -17,8 +17,9 @@ public class OrdersIntegrationTests
     {
         // Read secrets belonging to the test project.
         var testConfiguration = new ConfigurationBuilder()
-            .AddUserSecrets<OrdersIntegrationTests>()
-            .Build();
+    .AddUserSecrets<OrdersIntegrationTests>()
+    .AddEnvironmentVariables()
+    .Build();
 
         var connectionString =
             testConfiguration.GetConnectionString("TestConnection");
